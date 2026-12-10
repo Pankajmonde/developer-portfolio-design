@@ -48,7 +48,7 @@ export function Experiments() {
     "Render",
     "Git"
   ],
-  "demoUrl": "https://url-shortener.onrender.com/",
+  "demoUrl": "https://url-shortner-l0q1.onrender.com/",
   "githubUrl": "https://github.com/Pankajmonde/Url-Shortner"
 },
     {
