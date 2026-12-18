@@ -10,7 +10,7 @@ export function Toolchain() {
       category: "Frameworks & Libraries",
       colorClass: "text-secondary",
       iconColor: "text-secondary",
-      items: ["React.js", "Next.js", "Node.js", "Express.js", "Tailwind CSS", "PHP", "shadcn/ui", "REST APIs"],
+      items: ["React.js", "Next.js", "Node.js", "Express.js", "Tailwind CSS", "Spring-boot", "REST APIs"],
     },
     {
       category: "Tooling & Cloud",
