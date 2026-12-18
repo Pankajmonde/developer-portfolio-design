@@ -81,7 +81,7 @@ export function TerminalWindow() {
         <div className="t-line" data-delay="900">
           <span className="t-ln">7</span>
           <span>
-            &nbsp;&nbsp;<span className="t-key">location</span>: <span className="t-str">"NAvi Mumbai, IN"</span>,
+            &nbsp;&nbsp;<span className="t-key">location</span>: <span className="t-str">"Navi Mumbai, IN"</span>,
           </span>
         </div>
         <div className="t-line" data-delay="1050">
