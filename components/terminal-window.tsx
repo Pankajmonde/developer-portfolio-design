@@ -57,19 +57,19 @@ export function TerminalWindow() {
         <div className="t-line" data-delay="300">
           <span className="t-ln">3</span>
           <span>
-            &nbsp;&nbsp;<span className="t-key">role</span>: <span className="t-str">"Full Stack Developer"</span>,
+            &nbsp;&nbsp;<span className="t-key">role</span>: <span className="t-str">"Software Developer"</span>,
           </span>
         </div>
         <div className="t-line" data-delay="450">
           <span className="t-ln">4</span>
           <span>
-            &nbsp;&nbsp;<span className="t-key">stack</span>: [<span className="t-str">"MERN"</span>, <span className="t-str">"Java"</span>, <span className="t-str">"Python"</span>],
+            &nbsp;&nbsp;<span className="t-key">stack</span>: [<span className="t-str">"MERN"</span>, <span className="t-str">"Java"</span>, <span className="t-str">"Spring Boot"</span>],
           </span>
         </div>
         <div className="t-line" data-delay="600">
           <span className="t-ln">5</span>
           <span>
-            &nbsp;&nbsp;<span className="t-key">learning</span>: <span className="t-str">"Spring Boot + DevOps"</span>,
+            &nbsp;&nbsp;<span className="t-key">learning</span>: <span className="t-str">"System Design + DevOps"</span>,
           </span>
         </div>
         <div className="t-line" data-delay="750">
@@ -81,7 +81,7 @@ export function TerminalWindow() {
         <div className="t-line" data-delay="900">
           <span className="t-ln">7</span>
           <span>
-            &nbsp;&nbsp;<span className="t-key">location</span>: <span className="t-str">"Mumbai, IN"</span>,
+            &nbsp;&nbsp;<span className="t-key">location</span>: <span className="t-str">"NAvi Mumbai, IN"</span>,
           </span>
         </div>
         <div className="t-line" data-delay="1050">
