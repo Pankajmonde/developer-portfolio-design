@@ -32,7 +32,7 @@ export function Signals() {
   ]
 
   return (
-    <section id="contact" className="py-20 sm:py-32 px-4 sm:px-6 lg:px-8 border-b border-border">
+    <section id="credentials" className="py-20 sm:py-32 px-4 sm:px-6 lg:px-8 border-b border-border">
       <div className="max-w-5xl mx-auto">
         <div className="space-y-12">
           <div>

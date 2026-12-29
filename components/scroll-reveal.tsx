@@ -18,6 +18,9 @@ export function ScrollReveal() {
         opacity: 1;
         transform: translateY(0);
       }
+      @media (prefers-reduced-motion: reduce) {
+        .system-log .reveal { opacity: 1; transform: none; transition: none; }
+      }
     `
     document.head.appendChild(style)
 
@@ -47,7 +50,7 @@ export function ScrollReveal() {
       const selectors = [
         "main > section",
         "h2",
-        ".bg-card",
+        ".bg-card:not(.flyover-project)",
         "li",
         ".relative.pl-8.border-l-2", // Timeline items
         "footer > div > div"
@@ -56,6 +59,7 @@ export function ScrollReveal() {
       const elements = document.querySelectorAll(selectors.join(", "))
       
       elements.forEach((el) => {
+        if ((el.closest("#skills") && (el.matches(".bg-card") || el.matches("li"))) || el.closest(".flyover-intro")) return
         if (!el.classList.contains("reveal") && !el.classList.contains("visible")) {
           el.classList.add("reveal")
           

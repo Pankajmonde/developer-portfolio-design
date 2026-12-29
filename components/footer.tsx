@@ -1,81 +1,36 @@
-import { Github, Linkedin, Mail, Download } from "lucide-react"
+import { Github, Linkedin, Mail, Download, ArrowUpRight } from "lucide-react"
+import { EmailCopy } from "@/components/footer-interactions"
+import { AnimatedCrowdFooter } from "@/components/AnimatedCrowdFooter"
+import { contact } from "@/lib/contact"
 
 export function Footer() {
   return (
-    <footer className="py-20 px-4 sm:px-6 lg:px-8 bg-black/40">
-      <div className="max-w-5xl mx-auto">
-        <div className="space-y-12">
-          {/* Refactored CTA Card */}
-          <div className="p-8 sm:p-12 rounded-lg border border-primary/20 bg-primary/5/30 backdrop-blur-xs relative overflow-hidden group">
-            {/* Glowing corner indicator */}
-            <div className="absolute top-0 right-0 w-32 h-32 bg-primary/10 rounded-full blur-2xl group-hover:bg-primary/15 transition-all duration-500" />
-
-            <div className="space-y-6 relative z-10">
-              <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full border border-primary/20 bg-primary/5 text-xs font-mono text-primary">
-                <span className="w-1.5 h-1.5 rounded-full bg-primary animate-pulse" />
-                AVAILABILITY: OPEN_FOR_COLLABORATION
-              </div>
-
-              <div className="space-y-3">
-                <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight">
-                  Still building. <span className="text-primary">Still shipping.</span>
-                </h2>
-                <p className="text-muted-foreground text-base max-w-2xl leading-relaxed font-mono">
-                  {"> "}Software engineering student building reliable, problem-driven applications. Ready to collaborate and solve real-world problems.
-                </p>
-              </div>
-
-              {/* Action Buttons Dashboard */}
-              <div className="flex flex-wrap gap-4 pt-4">
-                <a
-                  href="https://github.com/Pankajmonde"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center gap-2.5 px-5 py-3 rounded-md bg-card border border-border hover:border-primary hover:text-primary transition-all duration-200 font-mono text-sm shadow-xs"
-                >
-                  <Github className="w-4.5 h-4.5" />
-                  <span>github_profile</span>
-                </a>
-                <a
-                  href="http://www.linkedin.com/in/mrpankaj07"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center gap-2.5 px-5 py-3 rounded-md bg-card border border-border hover:border-secondary hover:text-secondary transition-all duration-200 font-mono text-sm shadow-xs"
-                >
-                  <Linkedin className="w-4.5 h-4.5" />
-                  <span>linkedin_connection</span>
-                </a>
-                <a
-                  href="mailto:pankajmonde96@gmail.com"
-                  className="flex items-center gap-2.5 px-5 py-3 rounded-md bg-card border border-border hover:border-accent hover:text-accent transition-all duration-200 font-mono text-sm shadow-xs"
-                >
-                  <Mail className="w-4.5 h-4.5" />
-                  <span>direct_email</span>
-                </a>
-                <a
-                  href="https://drive.google.com/file/d/13JceNlZkmapu5ntEKucYOIIFqllrgCEB/view?usp=sharing"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center gap-2.5 px-6 py-3 rounded-md bg-primary text-primary-foreground hover:bg-primary/90 transition-all duration-200 font-mono text-sm font-bold shadow-sm"
-                >
-                  <Download className="w-4.5 h-4.5" />
-                  <span>download_resume</span>
-                </a>
-              </div>
-            </div>
+    <footer id="contact" className="space-footer pt-20 sm:pt-28 bg-black/40">
+      <div className="max-w-5xl mx-auto space-y-12 px-4 sm:px-6 lg:px-8 pb-10">
+        <div className="space-y-7">
+          <div className="inline-flex items-center gap-2 px-3 py-1 border border-primary/20 bg-primary/5 text-xs font-mono text-primary">
+            <span className="w-1.5 h-1.5 rounded-full bg-primary" /> AVAILABILITY: OPEN_FOR_COLLABORATION
           </div>
-
-          {/* System info */}
-          <div className="pt-8 border-t border-border">
-            <div className="flex flex-wrap gap-x-8 gap-y-2 text-xs font-mono text-muted-foreground">
-              <div>© 2026 Pankaj Monde</div>
-              <div>VERSION: 2026.01</div>
-              <div>STATUS: ACTIVE</div>
-              <div>LOCATION: IN</div>
-            </div>
+          <div className="space-y-4">
+            <p className="text-xs font-mono tracking-widest text-primary">// OPEN_A_CHANNEL</p>
+            <h2 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight">Let&apos;s build <span className="text-primary">something.</span></h2>
+            <p className="text-muted-foreground max-w-2xl leading-relaxed font-mono text-sm sm:text-base">Have a project in mind, a role to discuss, or an idea worth exploring? I&apos;d love to hear from you.</p>
+          </div>
+          <EmailCopy />
+          <div className="flex flex-wrap gap-3 font-mono text-sm">
+            <a className="footer-link" href={`mailto:${contact.email}`}><Mail size={16} /> Email <ArrowUpRight size={14} /></a>
+            <a className="footer-link" href={contact.github} target="_blank" rel="noopener noreferrer"><Github size={16} /> GitHub <ArrowUpRight size={14} /></a>
+            <a className="footer-link" href={contact.linkedin} target="_blank" rel="noopener noreferrer"><Linkedin size={16} /> LinkedIn <ArrowUpRight size={14} /></a>
+            <a className="footer-link" href={contact.resume} target="_blank" rel="noopener noreferrer"><Download size={16} /> Résumé <ArrowUpRight size={14} /></a>
           </div>
         </div>
+
+        <div className="pt-6 border-t border-border flex flex-wrap items-center justify-between gap-4 text-xs font-mono text-muted-foreground">
+          <span>© {new Date().getFullYear()} Pankaj Monde · STATUS: ACTIVE</span>
+          <a href="#about" className="hover:text-primary transition-colors">BACK_TO_TOP ↑</a>
+        </div>
       </div>
+      <AnimatedCrowdFooter />
     </footer>
   )
 }

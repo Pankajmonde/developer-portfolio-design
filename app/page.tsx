@@ -6,9 +6,14 @@ import { Toolchain } from "@/components/toolchain"
 import { Timeline } from "@/components/timeline"
 import { Signals } from "@/components/signals"
 import { Footer } from "@/components/footer"
+import { FlyoverIntro } from "@/components/flyover-intro"
+import { CircuitRails } from "@/components/circuit-rails"
 
 export default function Portfolio() {
   return (
+    <>
+    <FlyoverIntro />
+    <CircuitRails />
     <main className="min-h-screen">
       <Header />
       <div className="pt-16">
@@ -21,5 +26,6 @@ export default function Portfolio() {
         <Footer />
       </div>
     </main>
+    </>
   )
 }

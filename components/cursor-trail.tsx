@@ -93,6 +93,9 @@ export function CursorTrail() {
       html, body, a, button, [role="button"], input, select, textarea {
         cursor: none !important;
       }
+      [data-no-trail], [data-no-trail] * { cursor: auto !important; }
+      [data-no-trail] button, [data-no-trail] a { cursor: pointer !important; }
+      [data-no-trail] input { cursor: text !important; }
 
       #cursor-dot {
         position: fixed;
@@ -163,6 +166,16 @@ export function CursorTrail() {
       mouseX = e.clientX
       mouseY = e.clientY
 
+      const overWorkspace = (e.target as Element | null)?.closest?.("[data-no-trail]")
+      if (overWorkspace) {
+        document.querySelectorAll(".code-token").forEach((token) => token.remove())
+        dot.style.opacity = "0"
+        ring.style.opacity = "0"
+        return
+      }
+      dot.style.opacity = "1"
+      ring.style.opacity = "1"
+
       const now = Date.now()
       if (now - lastSpawn >= CONFIG.spawnDelay) {
         spawnToken(mouseX, mouseY)
@@ -205,6 +218,12 @@ export function CursorTrail() {
     function loop() {
       ringX += (mouseX - ringX) * CONFIG.ringLag
       ringY += (mouseY - ringY) * CONFIG.ringLag
+
+      const workspaces = Array.from(document.querySelectorAll("[data-no-trail]"), (element) => element.getBoundingClientRect()).filter((rect) => rect.width && rect.height)
+      document.querySelectorAll(".code-token").forEach((token) => {
+        const rect = token.getBoundingClientRect()
+        if (workspaces.some((area) => rect.right > area.left && rect.left < area.right && rect.bottom > area.top && rect.top < area.bottom)) token.remove()
+      })
 
       dot.style.left = mouseX + "px"
       dot.style.top = mouseY + "px"

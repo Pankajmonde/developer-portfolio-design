@@ -1,0 +1,41 @@
+.crowd-footer { position: relative; isolation: isolate; height: 260px; overflow: hidden; background: #080b09; }
+.crowd-message { position: absolute; z-index: 8; top: 12px; left: 0; right: 0; text-align: center; line-height: 1.25; opacity: 0.68; transition: opacity 900ms ease; }
+.crowd-footer.is-visible .crowd-message { opacity: 1; }
+.crowd-message p:first-child { color: #8d9992; font-size: clamp(0.95rem, 1.4vw, 1.15rem); font-weight: 500; }
+.crowd-message p:last-child { color: #e5ebe6; font-size: clamp(1.2rem, 2vw, 1.65rem); font-weight: 650; letter-spacing: -0.025em; }
+.crowd-message p:last-child span { color: #79c997; }
+.crowd-scene { position: absolute; inset: 0; overflow: hidden; pointer-events: none; mask-image: linear-gradient(to right, transparent 0%, #000 9%, #000 91%, transparent 100%); }
+.crowd-scene::after { content: ""; position: absolute; z-index: 7; bottom: 0; left: 0; right: 0; height: 18px; background: linear-gradient(transparent, #080b09); }
+.crowd-walker { position: absolute; left: 0; bottom: -9px; height: var(--figure-height); width: calc(var(--figure-height) * 0.455); color: var(--figure-color); animation: crowd-cross var(--travel-duration) linear var(--travel-delay) infinite paused; will-change: transform; }
+.crowd-footer.is-visible .crowd-walker, .crowd-footer.is-visible .crowd-walker * { animation-play-state: running; }
+.crowd-walk-left { animation-direction: reverse; }
+.crowd-walk-left .crowd-person-art { transform: scaleX(-1); }
+.crowd-back { z-index: 1; opacity: 0.55; bottom: 6px; }
+.crowd-middle { z-index: 2; opacity: 0.75; bottom: 0; }
+.crowd-front { z-index: 4; opacity: 0.8; }
+.crowd-walker-9 { filter: blur(0.35px); }
+.crowd-person-art, .crowd-still svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.crowd-body { animation: crowd-bob var(--stride-duration) ease-in-out infinite alternate paused; }
+.crowd-leg, .crowd-arm { transform-box: view-box; animation-duration: var(--stride-duration); animation-timing-function: ease-in-out; animation-iteration-count: infinite; animation-play-state: paused; }
+.crowd-leg { transform-origin: 54px 122px; }
+.crowd-arm { transform-origin: 61px 72px; }
+.crowd-leg-front, .crowd-arm-back { animation-name: crowd-swing-forward; }
+.crowd-leg-back, .crowd-arm-front { animation-name: crowd-swing-back; }
+.crowd-still { position: absolute; z-index: 6; width: 76px; height: 168px; left: 50%; bottom: -8px; transform: translateX(-50%); }
+@keyframes crowd-cross { from { transform: translateX(-150px); } to { transform: translateX(calc(100vw + 150px)); } }
+@keyframes crowd-bob { from { transform: translateY(0); } to { transform: translateY(-2px); } }
+@keyframes crowd-swing-forward { 0%, 100% { transform: rotate(-16deg); } 50% { transform: rotate(17deg); } }
+@keyframes crowd-swing-back { 0%, 100% { transform: rotate(16deg); } 50% { transform: rotate(-17deg); } }
+@media (max-width: 639px) {
+  .crowd-footer { height: 190px; }
+  .crowd-message { top: 10px; }
+  .crowd-walker { height: calc(var(--figure-height) * 0.7); width: calc(var(--figure-height) * 0.318); }
+  .crowd-walker-2, .crowd-walker-3, .crowd-walker-6, .crowd-walker-9 { display: none; }
+  .crowd-still { width: 55px; height: 121px; bottom: -6px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .crowd-message { opacity: 1; transition: none; }
+  .crowd-walker, .crowd-body, .crowd-leg, .crowd-arm { animation: none !important; }
+  .crowd-walker { transform: none; }
+  .crowd-walker-1 { left: 5%; }.crowd-walker-2 { left: 22%; }.crowd-walker-3 { left: 76%; }.crowd-walker-4 { left: 14%; }.crowd-walker-5 { left: 32%; }.crowd-walker-6 { left: 68%; }.crowd-walker-7 { left: 84%; }.crowd-walker-8 { left: 0%; }.crowd-walker-9 { left: 93%; }.crowd-walker-10 { left: 72%; }
+}
